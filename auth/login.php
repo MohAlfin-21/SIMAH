@@ -86,8 +86,9 @@ if (empty($_SESSION['csrf_token'])) {
 $csrfToken = $_SESSION['csrf_token'];
 
 // Flash message dari redirect lain (misal: session timeout)
-$flashError = $_SESSION['flash_error'] ?? '';
-unset($_SESSION['flash_error']);
+$flashError   = $_SESSION['flash_error']   ?? '';
+$flashSuccess = $_SESSION['flash_success'] ?? '';
+unset($_SESSION['flash_error'], $_SESSION['flash_success']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -117,6 +118,15 @@ unset($_SESSION['flash_error']);
     </div>
     <h1 class="login-title">Selamat Datang</h1>
     <p class="login-subtitle">Masuk ke panel admin SIMAH</p>
+
+    <!-- Flash success dari registrasi -->
+    <?php if ($flashSuccess): ?>
+      <div class="alert d-flex align-items-center gap-2 mb-3 rounded-3 py-2 px-3"
+           style="font-size:13px; background:rgba(16,185,129,.15); border:1px solid rgba(16,185,129,.25); color:#6ee7b7;">
+        <i class="bi bi-check-circle-fill"></i>
+        <span><?= $flashSuccess ?></span>
+      </div>
+    <?php endif; ?>
 
     <!-- Flash error dari session timeout -->
     <?php if ($flashError): ?>
@@ -195,9 +205,29 @@ unset($_SESSION['flash_error']);
 
     </form>
 
-    <!-- Hint kredensial untuk demo -->
-    <div class="text-center mt-4" style="opacity:.4; font-size:11.5px; color:#94a3b8;">
-      Demo: admin / admin
+    <!-- Divider -->
+    <div style="display:flex; align-items:center; gap:10px; margin:18px 0 14px;
+                color:rgba(255,255,255,.2); font-size:12px;">
+      <span style="flex:1; height:1px; background:rgba(255,255,255,.1);"></span>
+      atau
+      <span style="flex:1; height:1px; background:rgba(255,255,255,.1);"></span>
+    </div>
+
+    <!-- Link ke Register -->
+    <a href="<?= BASE_URL ?>/auth/register.php"
+       id="linkDaftar"
+       style="display:block; text-align:center; font-size:13.5px; color:rgba(255,255,255,.5);
+              text-decoration:none; padding:10px; border-radius:10px;
+              border:1px solid rgba(255,255,255,.08); transition:all .2s ease;"
+       onmouseover="this.style.background='rgba(255,255,255,.05)'"
+       onmouseout="this.style.background='transparent'">
+      <i class="bi bi-person-plus-fill me-1"></i>
+      Belum punya akun? <strong style="color:rgba(255,255,255,.8);">Daftar di sini</strong>
+    </a>
+
+    <!-- Copyright -->
+    <div class="text-center mt-4" style="opacity:.3; font-size:11px; color:#94a3b8;">
+      SIMAH © 2026 — PKL
     </div>
 
   </div>

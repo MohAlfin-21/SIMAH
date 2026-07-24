@@ -14,11 +14,18 @@
 //   - Kredensial sebaiknya dipindah ke .env di produksi nyata.
 // ============================================================
 
-define('DB_HOST',    'localhost');   // MariaDB berjalan di server yang sama
-define('DB_USER',    'pkl_user');    // Menggunakan user DB deployment
-define('DB_PASS',    'PklPass@2025'); // Password dari deployment script
+// ── KREDENSIAL LOKAL (XAMPP) ─────────────────────────────────
+// Gunakan ini saat development di localhost/XAMPP
+define('DB_HOST',    'localhost');
+define('DB_USER',    'root');         // Default XAMPP: root
+define('DB_PASS',    '');             // Default XAMPP: kosong
 define('DB_NAME',    'db_mahasiswa');
-define('DB_CHARSET', 'utf8mb4');     // Wajib utf8mb4 agar emoji & karakter khusus aman
+define('DB_CHARSET', 'utf8mb4');
+
+// ── KREDENSIAL PRODUCTION (Ubuntu Server) ────────────────────
+// Ganti define di atas dengan ini saat deploy ke server:
+// define('DB_USER', 'pkl_user');
+// define('DB_PASS', 'PklPass@2025');
 
 /**
  * Membuat dan mengembalikan koneksi MySQLi singleton.
