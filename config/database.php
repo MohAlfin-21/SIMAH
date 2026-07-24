@@ -15,8 +15,8 @@
 // ============================================================
 
 define('DB_HOST',    'localhost');   // MariaDB berjalan di server yang sama
-define('DB_USER',    'root');        // Menggunakan root default XAMPP
-define('DB_PASS',    '');            // Password dikosongkan default XAMPP
+define('DB_USER',    'pkl_user');    // Menggunakan user DB deployment
+define('DB_PASS',    'PklPass@2025'); // Password dari deployment script
 define('DB_NAME',    'db_mahasiswa');
 define('DB_CHARSET', 'utf8mb4');     // Wajib utf8mb4 agar emoji & karakter khusus aman
 

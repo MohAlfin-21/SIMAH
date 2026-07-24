@@ -37,7 +37,7 @@ SIMAH (Sistem Pendataan Mahasiswa) adalah aplikasi web manajemen data mahasiswa 
 | Field        | Nilai             |
 |--------------|-------------------|
 | Login Admin  | `admin`           |
-| Password     | `Admin@PKL2025`   |
+| Password     | `admin`           |
 | Database     | `db_mahasiswa`    |
 | DB User      | `pkl_user`        |
 | DB Password  | `PklPass@2025`    |
@@ -313,7 +313,7 @@ sudo systemctl reload apache2
 | `404 Not Found` | VirtualHost belum aktif | `sudo a2ensite simah.conf && sudo systemctl reload apache2` |
 | Koneksi DB gagal | Credentials atau user DB salah | Periksa `config/database.php`, cek user di MySQL |
 | `.htaccess` tidak berfungsi | `mod_rewrite` belum aktif | `sudo a2enmod rewrite && sudo systemctl restart apache2` |
-| Login selalu gagal | Hash password salah di DB | `php -r "echo password_hash('Admin@PKL2025', PASSWORD_BCRYPT);"` lalu UPDATE di DB |
+| Login selalu gagal | Hash password salah di DB | `php -r "echo password_hash('admin', PASSWORD_BCRYPT);"` lalu UPDATE di DB |
 | Search tidak auto-submit | JS error | Buka DevTools browser (F12) → tab Console |
 | Sidebar tidak muncul di mobile | JS Bootstrap belum load | Cek CDN Bootstrap JS di `includes/footer.php` |
 

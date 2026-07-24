@@ -197,7 +197,7 @@ unset($_SESSION['flash_error']);
 
     <!-- Hint kredensial untuk demo -->
     <div class="text-center mt-4" style="opacity:.4; font-size:11.5px; color:#94a3b8;">
-      Demo: admin / Admin@PKL2025
+      Demo: admin / admin
     </div>
 
   </div>
