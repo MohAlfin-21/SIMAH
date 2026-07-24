@@ -7,9 +7,9 @@
 <footer class="app-footer">
   <div class="container-fluid px-4">
     <div class="d-flex justify-content-between align-items-center">
-      <span>© <?= date('Y') ?> <strong>SIMAH</strong> — Sistem Pendataan Mahasiswa</span>
+      <span>© 2026 <strong>SIMAH</strong> — Sistem Pendataan Mahasiswa</span>
       <span class="text-muted small">
-        PKL · Ubuntu Server 24.04 · Apache2 · MariaDB · PHP <?= PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION ?>
+        PKL 2026 · Ubuntu Server 24.04 · Apache2 · MariaDB · PHP <?= PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION ?>
       </span>
     </div>
   </div>

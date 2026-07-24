@@ -1,6 +1,6 @@
 # SIMAH — Sistem Pendataan Mahasiswa
 
-> **Proyek PKL**: Aplikasi web CRUD data mahasiswa berbasis PHP Native, Apache2, MariaDB, dan Bootstrap 5.
+> **Proyek PKL 2026**: Aplikasi web CRUD data mahasiswa berbasis PHP Native, Apache2, MariaDB, dan Bootstrap 5.
 > Dideploy di Ubuntu Server 24.04 LTS di atas Proxmox VE 8.
 
 ---
@@ -22,7 +22,7 @@
 
 ## 📌 Deskripsi Proyek
 
-SIMAH (Sistem Pendataan Mahasiswa) adalah aplikasi web manajemen data mahasiswa yang dibangun sebagai proyek PKL. Tujuan proyek ini adalah membuktikan pemahaman tentang:
+SIMAH (Sistem Pendataan Mahasiswa) adalah aplikasi web manajemen data mahasiswa yang dibangun sebagai proyek PKL 2026. Tujuan proyek ini adalah membuktikan pemahaman tentang:
 
 - Alur deployment server Linux (Ubuntu Server + Proxmox VE)
 - Konfigurasi web server (Apache2 + VirtualHost)
@@ -75,6 +75,7 @@ project/
 ├── index.php                   # Entry point: redirect ke dashboard atau login
 ├── dashboard.php               # Statistik: total mahasiswa, jurusan, semester aktif
 ├── mahasiswa.php               # CRUD lengkap: list, add, edit, delete, search, pagination
+├── users.php                   # Manajemen akun admin: create & delete (single-role)
 └── README.md                   # Dokumentasi proyek ini
 ```
 
@@ -110,6 +111,25 @@ project/
 - **Modal konfirmasi delete** (tidak pakai `alert()` bawaan browser)
 - **Flash message** sukses/error dengan auto-dismiss 5 detik
 - Tabel responsive (scrollable di mobile)
+
+### 👤 Manajemen User *(Baru — 2026)*
+Halaman `users.php` memungkinkan admin mengelola akun administrator sistem:
+
+| Operasi | Keterangan |
+|---------|------------|
+| **Create** | Buat akun admin baru dengan validasi username & password |
+| **Read** | Tampilkan daftar semua akun administrator |
+| **Delete** | Hapus akun admin (tidak bisa hapus akun yang sedang login) |
+
+> **Single-Role System**: Semua user yang dibuat otomatis berstatus **Administrator** dengan akses penuh. Tidak ada hierarki role dalam sistem ini.
+
+**Fitur keamanan Manajemen User:**
+- Validasi username: 3–50 karakter, hanya `[a-zA-Z0-9_]`
+- Password minimal 6 karakter + konfirmasi real-time
+- Cek duplikasi username sebelum insert
+- **Self-delete protection**: Tidak bisa menghapus akun sendiri
+- CSRF token terpisah (`csrf_token_users`) untuk form ini
+- Password di-hash bcrypt sebelum disimpan ke DB
 
 ### ✅ Validasi
 - **Client-side (JavaScript)**: feedback instan sebelum submit form
@@ -230,6 +250,7 @@ User Input
 | Plain Password | Bcrypt Hash | `password_hash(PASSWORD_BCRYPT)` + cost factor 12 |
 | Info Disclosure | PHP Hardening | `expose_php=Off`, `display_errors=Off` |
 | Dir Listing | Apache Option | `Options -Indexes` di VirtualHost |
+| Self-delete Admin | Session Check | Bandingkan `delete_id` dengan `$_SESSION['admin_id']` |
 
 ---
 
@@ -275,6 +296,8 @@ sudo systemctl reload apache2
 
 ## 🔄 Alur CRUD
 
+### Data Mahasiswa
+
 ```
 [Browser] ──GET /mahasiswa.php──────────────► [List Mahasiswa]
                                                     │
@@ -302,6 +325,26 @@ sudo systemctl reload apache2
                                               [DELETE DB] → Redirect + Flash ✓
 ```
 
+### Manajemen User
+
+```
+[Browser] ──GET /users.php──────────────────► [Daftar Admin + Form Tambah]
+                                                    │
+              ──POST action=create──────────► [Validasi PHP]
+                                              (username, password, confirm)
+                                                    │ Valid + Tidak Duplikat
+                                                    ▼
+                                              [INSERT tbl_admin] → Flash ✓
+
+              ──[Klik Hapus]──────────────► [Modal Konfirmasi]
+                                            (cek: bukan akun sendiri)
+                                                    │ Konfirmasi
+                                                    ▼
+                                              POST action=delete
+                                                    │
+                                              [DELETE tbl_admin] → Flash ✓
+```
+
 ---
 
 ## 🔍 Troubleshooting
@@ -316,6 +359,25 @@ sudo systemctl reload apache2
 | Login selalu gagal | Hash password salah di DB | `php -r "echo password_hash('admin', PASSWORD_BCRYPT);"` lalu UPDATE di DB |
 | Search tidak auto-submit | JS error | Buka DevTools browser (F12) → tab Console |
 | Sidebar tidak muncul di mobile | JS Bootstrap belum load | Cek CDN Bootstrap JS di `includes/footer.php` |
+| Gagal tambah user | Username sudah dipakai | Coba username berbeda; sistem cek UNIQUE constraint |
+| Tombol hapus user tidak muncul | Akun yang ditampilkan = akun sendiri | Self-delete diblokir by design |
+
+---
+
+## 📝 Changelog
+
+### v1.1.0 — Juli 2026
+- ✅ **[NEW]** Halaman `users.php` — Manajemen akun administrator (Create, Read, Delete)
+- ✅ **[NEW]** Menu **Manajemen User** di sidebar (desktop & mobile offcanvas)
+- ✅ **[NEW]** Proteksi self-delete pada halaman manajemen user
+- ✅ **[UPDATE]** Copyright footer & sidebar diperbarui ke **2026**
+- ✅ **[UPDATE]** README diperbarui mencakup fitur manajemen user & alur CRUD baru
+
+### v1.0.0 — 2025 (Rilis Awal)
+- CRUD Data Mahasiswa lengkap (Create, Read, Update, Delete)
+- Dashboard statistik
+- Autentikasi admin dengan bcrypt + CSRF + session guard
+- Deployment Ubuntu Server 24.04 + Apache2 + MariaDB
 
 ---
 
@@ -327,8 +389,8 @@ sudo systemctl reload apache2
 | **Tujuan** | Bukti kompetensi deployment server & pengembangan web |
 | **Stack** | Ubuntu 24.04 + Apache2 + MariaDB + PHP 8 Native + Bootstrap 5 |
 | **Arsitektur** | MVC sederhana (tanpa framework) |
-| **Tahun** | 2025 |
+| **Tahun** | 2026 |
 
 ---
 
-*SIMAH © 2025 — Proyek PKL*
+*SIMAH © 2026 — Proyek PKL*

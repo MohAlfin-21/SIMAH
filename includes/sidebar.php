@@ -48,6 +48,21 @@ $active = $activePage ?? '';
 
       <!-- Divider label -->
       <li class="nav-item mt-2 mb-1">
+        <span class="sidebar-label">ADMINISTRASI</span>
+      </li>
+
+      <!-- Manajemen User -->
+      <li class="nav-item">
+        <a href="<?= BASE_URL ?>/users.php"
+           class="nav-link sidebar-link <?= isActive('users', $active) ?>"
+           id="navUsers">
+          <i class="bi bi-person-gear nav-icon"></i>
+          <span>Manajemen User</span>
+        </a>
+      </li>
+
+      <!-- Divider label -->
+      <li class="nav-item mt-2 mb-1">
         <span class="sidebar-label">AKUN</span>
       </li>
 
@@ -68,7 +83,7 @@ $active = $activePage ?? '';
   <!-- Footer sidebar: info versi -->
   <div class="sidebar-footer px-4 py-3">
     <small class="text-muted">SIMAH v1.0.0</small><br>
-    <small class="text-muted">PKL © <?= date('Y') ?></small>
+    <small class="text-muted">PKL © 2026</small>
   </div>
 
 </aside>
@@ -97,6 +112,12 @@ $active = $activePage ?? '';
         <li class="nav-item">
           <a href="<?= BASE_URL ?>/mahasiswa.php" class="nav-link sidebar-link <?= isActive('mahasiswa', $active) ?>">
             <i class="bi bi-people-fill nav-icon"></i><span>Data Mahasiswa</span>
+          </a>
+        </li>
+        <li class="nav-item mt-2 mb-1"><span class="sidebar-label">ADMINISTRASI</span></li>
+        <li class="nav-item">
+          <a href="<?= BASE_URL ?>/users.php" class="nav-link sidebar-link <?= isActive('users', $active) ?>">
+            <i class="bi bi-person-gear nav-icon"></i><span>Manajemen User</span>
           </a>
         </li>
         <li class="nav-item mt-2 mb-1"><span class="sidebar-label">AKUN</span></li>
